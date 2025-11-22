@@ -63,3 +63,29 @@
 
 ## UX Improvements
 - [x] Adicionar botão "Admin" no menu público (visível apenas para admins logados)
+
+## Sistema de Tags
+- [x] Adicionar tabela de tags no banco de dados
+- [x] Criar relação many-to-many entre imagens e tags
+- [x] Implementar CRUD de tags no backend
+- [ ] Adicionar interface de tags no admin de imagens
+- [ ] Implementar filtro por múltiplas tags na galeria pública
+
+## Modo Slideshow
+- [ ] Criar componente de slideshow em tela cheia
+- [ ] Implementar navegação automática com timer
+- [ ] Adicionar controles de play/pause e navegação manual
+- [ ] Integrar slideshow nas páginas de coleção
+
+## Estatísticas Dashboard
+- [x] Criar tabela de analytics/views no banco de dados
+- [x] Implementar tracking de visualizações de imagens
+- [x] Criar queries para estatísticas (mais vistas, por período)
+- [ ] Adicionar cards de métricas no AdminDashboard
+- [ ] Criar gráficos de visualizações ao longo do tempo
+
+## Personalização
+- [x] Atualizar nome do site para "Rafael Sanches Portfolio"
+
+## Limpeza
+- [x] Remover dados mockup/teste do dashboard e páginas públicas (não há dados mockup, apenas placeholders em formulários)

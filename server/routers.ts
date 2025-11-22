@@ -2,6 +2,8 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { z } from "zod";
+import * as db from "./db";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -248,6 +250,64 @@ export const appRouter = router({
           input.sourceLanguage
         );
         return { translations };
+      }),
+  }),
+
+  // Tags
+  tags: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllTags();
+    }),
+    create: protectedProcedure
+      .input(z.object({ name: z.string(), slug: z.string() }))
+      .mutation(async ({ input }) => {
+        return await db.createTag(input);
+      }),
+    delete: protectedProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteTag(input.id);
+        return { success: true };
+      }),
+  }),
+
+  // Analytics
+  analytics: router({
+    trackView: publicProcedure
+      .input(z.object({ imageId: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        const userAgent = ctx.req.headers["user-agent"];
+        // Simple IP hash for privacy (não armazena IP real)
+        const ip = ctx.req.headers["x-forwarded-for"] || ctx.req.socket.remoteAddress;
+        const crypto = await import("crypto");
+        const ipHash = ip ? crypto.createHash("sha256").update(ip.toString()).digest("hex") : undefined;
+        
+        await db.trackImageView({
+          imageId: input.imageId,
+          userAgent,
+          ipHash,
+        });
+        return { success: true };
+      }),
+    imageViewCount: publicProcedure
+      .input(z.object({ imageId: z.number() }))
+      .query(async ({ input }) => {
+        const count = await db.getImageViewCount(input.imageId);
+        return { count };
+      }),
+    mostViewed: protectedProcedure
+      .input(z.object({ limit: z.number().optional() }).optional())
+      .query(async ({ input }) => {
+        return await db.getMostViewedImages(input?.limit || 10);
+      }),
+    totalViews: protectedProcedure.query(async () => {
+      const total = await db.getTotalViews();
+      return { total };
+    }),
+    recentViews: protectedProcedure
+      .input(z.object({ days: z.number().optional() }).optional())
+      .query(async ({ input }) => {
+        return await db.getRecentViews(input?.days || 30);
       }),
   }),
 });

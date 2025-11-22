@@ -226,3 +226,152 @@ export async function markMessageAsRead(id: number) {
   const { contactMessages } = await import("../drizzle/schema");
   await db.update(contactMessages).set({ isRead: 1 }).where(eq(contactMessages.id, id));
 }
+
+// Tags
+export async function createTag(tag: { name: string; slug: string }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { tags } = await import("../drizzle/schema");
+  const result = await db.insert(tags).values(tag);
+  return result;
+}
+
+export async function getAllTags() {
+  const db = await getDb();
+  if (!db) return [];
+  const { tags } = await import("../drizzle/schema");
+  return await db.select().from(tags).orderBy(tags.name);
+}
+
+export async function getTagBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const { tags } = await import("../drizzle/schema");
+  const result = await db.select().from(tags).where(eq(tags.slug, slug)).limit(1);
+  return result[0];
+}
+
+export async function deleteTag(tagId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { tags } = await import("../drizzle/schema");
+  await db.delete(tags).where(eq(tags.id, tagId));
+}
+
+// Image Tags (many-to-many)
+export async function addTagToImage(imageId: number, tagId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { imageTags } = await import("../drizzle/schema");
+  await db.insert(imageTags).values({ imageId, tagId, createdAt: new Date() });
+}
+
+export async function removeTagFromImage(imageId: number, tagId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { imageTags } = await import("../drizzle/schema");
+  const { and } = await import("drizzle-orm");
+  await db.delete(imageTags).where(
+    and(eq(imageTags.imageId, imageId), eq(imageTags.tagId, tagId))
+  );
+}
+
+export async function getImageTags(imageId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  const { imageTags, tags } = await import("../drizzle/schema");
+  const result = await db
+    .select({ tag: tags })
+    .from(imageTags)
+    .innerJoin(tags, eq(imageTags.tagId, tags.id))
+    .where(eq(imageTags.imageId, imageId));
+  return result.map((r) => r.tag);
+}
+
+export async function setImageTags(imageId: number, tagIds: number[]) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { imageTags } = await import("../drizzle/schema");
+  
+  // Remove existing tags
+  await db.delete(imageTags).where(eq(imageTags.imageId, imageId));
+  
+  // Add new tags
+  if (tagIds.length > 0) {
+    await db.insert(imageTags).values(tagIds.map(tagId => ({ imageId, tagId, createdAt: new Date() })));
+  }
+}
+
+// Analytics
+export async function trackImageView(view: { imageId: number; userAgent?: string; ipHash?: string }) {
+  const db = await getDb();
+  if (!db) return;
+  const { imageViews } = await import("../drizzle/schema");
+  try {
+    await db.insert(imageViews).values({ ...view, viewedAt: new Date() });
+  } catch (error) {
+    console.error("Failed to track image view:", error);
+  }
+}
+
+export async function getImageViewCount(imageId: number): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+  const { imageViews } = await import("../drizzle/schema");
+  const { sql } = await import("drizzle-orm");
+  const result = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(imageViews)
+    .where(eq(imageViews.imageId, imageId));
+  return Number(result[0]?.count) || 0;
+}
+
+export async function getMostViewedImages(limit: number = 10) {
+  const db = await getDb();
+  if (!db) return [];
+  const { imageViews } = await import("../drizzle/schema");
+  const { sql, desc } = await import("drizzle-orm");
+  const result = await db
+    .select({
+      imageId: imageViews.imageId,
+      viewCount: sql<number>`count(*)`
+    })
+    .from(imageViews)
+    .groupBy(imageViews.imageId)
+    .orderBy(desc(sql`count(*)`))
+    .limit(limit);
+  return result;
+}
+
+export async function getTotalViews(): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+  const { imageViews } = await import("../drizzle/schema");
+  const { sql } = await import("drizzle-orm");
+  const result = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(imageViews);
+  return Number(result[0]?.count) || 0;
+}
+
+export async function getRecentViews(days: number = 30) {
+  const db = await getDb();
+  if (!db) return [];
+  const { imageViews } = await import("../drizzle/schema");
+  const { sql, gte } = await import("drizzle-orm");
+  
+  const daysAgo = new Date();
+  daysAgo.setDate(daysAgo.getDate() - days);
+  
+  const result = await db
+    .select({
+      date: sql<string>`DATE(${imageViews.viewedAt})`,
+      count: sql<number>`count(*)`
+    })
+    .from(imageViews)
+    .where(gte(imageViews.viewedAt, daysAgo))
+    .groupBy(sql`DATE(${imageViews.viewedAt})`)
+    .orderBy(sql`DATE(${imageViews.viewedAt})`);
+  
+  return result;
+}

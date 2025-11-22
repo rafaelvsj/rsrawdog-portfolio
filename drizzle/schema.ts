@@ -76,10 +76,47 @@ export const siteSettings = mysqlTable("site_settings", {
   value: text("value"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+});export type SiteSettings = typeof siteSettings.$inferSelect;
+export type InsertSiteSettings = typeof siteSettings.$inferInsert;
+
+/**
+ * Tags para categorização de imagens
+ */
+export const tags = mysqlTable("tags", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 50 }).notNull().unique(),
+  slug: varchar("slug", { length: 50 }).notNull().unique(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
-export type SiteSetting = typeof siteSettings.$inferSelect;
-export type InsertSiteSetting = typeof siteSettings.$inferInsert;
+export type Tag = typeof tags.$inferSelect;
+export type InsertTag = typeof tags.$inferInsert;
+
+/**
+ * Relação many-to-many entre imagens e tags
+ */
+export const imageTags = mysqlTable("image_tags", {
+  imageId: int("imageId").notNull().references(() => images.id, { onDelete: "cascade" }),
+  tagId: int("tagId").notNull().references(() => tags.id, { onDelete: "cascade" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ImageTag = typeof imageTags.$inferSelect;
+export type InsertImageTag = typeof imageTags.$inferInsert;
+
+/**
+ * Tabela de analytics para tracking de visualizações
+ */
+export const imageViews = mysqlTable("image_views", {
+  id: int("id").autoincrement().primaryKey(),
+  imageId: int("imageId").notNull().references(() => images.id, { onDelete: "cascade" }),
+  viewedAt: timestamp("viewedAt").defaultNow().notNull(),
+  userAgent: text("userAgent"),
+  ipHash: varchar("ipHash", { length: 64 }), // Hash do IP para privacidade
+});
+
+export type ImageView = typeof imageViews.$inferSelect;
+export type InsertImageView = typeof imageViews.$inferInsert;
 
 /**
  * Contact messages table - stores messages from contact form

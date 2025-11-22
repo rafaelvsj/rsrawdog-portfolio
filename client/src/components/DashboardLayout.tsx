@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Image, FolderOpen, Settings, Mail } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Image, FolderOpen, Settings, Mail, Tag } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
@@ -31,6 +31,7 @@ const menuItems = [
   { icon: LayoutDashboard, label: "Visão Geral", path: "/admin" },
   { icon: FolderOpen, label: "Coleções", path: "/admin/collections" },
   { icon: Image, label: "Imagens", path: "/admin/images" },
+  { icon: Tag, label: "Tags", path: "/admin/tags" },
   { icon: Mail, label: "Mensagens", path: "/admin/messages" },
   { icon: Settings, label: "Configurações", path: "/admin/settings" },
 ];

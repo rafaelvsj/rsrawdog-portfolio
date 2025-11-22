@@ -10,8 +10,9 @@ import DashboardLayout from "./components/DashboardLayout";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminCollections from "./pages/AdminCollections";
 import AdminImages from "./pages/AdminImages";
-import AdminMessages from "./pages/AdminMessages";
-import AdminSettings from "./pages/AdminSettings";
+import AdminMessages from "@/pages/AdminMessages";
+import AdminSettings from "@/pages/AdminSettings";
+import AdminTags from "@/pages/AdminTags";
 import PublicHome from "./pages/PublicHome";
 import Gallery from "./pages/Gallery";
 import About from "./pages/About";
@@ -48,6 +49,11 @@ function Router() {
       <Route path="/admin/settings">
         <DashboardLayout>
           <AdminSettings />
+        </DashboardLayout>
+      </Route>
+      <Route path="/admin/tags">
+        <DashboardLayout>
+          <AdminTags />
         </DashboardLayout>
       </Route>
       <Route path="/404" component={NotFound} />
