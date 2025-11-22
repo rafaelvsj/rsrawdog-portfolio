@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
-import { Loader2, X } from "lucide-react";
+import { Loader2, X, Settings, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useLocation } from "wouter";
@@ -8,7 +8,6 @@ import { APP_TITLE } from "@/const";
 import LanguageSelector from "@/components/LanguageSelector";
 import TranslatedText from "@/components/TranslatedText";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { Settings } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 export default function Gallery() {
@@ -149,8 +148,8 @@ export default function Gallery() {
                   className="max-h-[80vh] w-auto object-contain"
                   onContextMenu={(e) => e.preventDefault()}
                 />
-                {(currentImage.title || currentImage.description) && (
-                  <div className="mt-6 text-center max-w-2xl">
+                {(currentImage.title || currentImage.description || (currentImage.showExif === 1 && currentImage.camera)) && (
+                  <div className="mt-6 text-center max-w-2xl space-y-4">
                     {currentImage.title && (
                       <h3 className="text-2xl font-light tracking-wide mb-2 text-white">
                         {currentImage.title}
@@ -158,6 +157,52 @@ export default function Gallery() {
                     )}
                     {currentImage.description && (
                       <p className="text-gray-300">{currentImage.description}</p>
+                    )}
+                    {currentImage.showExif === 1 && (currentImage.camera || currentImage.lens || currentImage.iso) && (
+                      <details className="group mt-4">
+                        <summary className="flex items-center justify-center gap-2 cursor-pointer text-sm text-gray-400 hover:text-primary transition-colors">
+                          <Info className="w-4 h-4" />
+                          <span>Dados Técnicos</span>
+                        </summary>
+                        <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm text-gray-300">
+                          {currentImage.camera && (
+                            <div>
+                              <span className="text-gray-500 block">Câmera</span>
+                              <span>{currentImage.camera}</span>
+                            </div>
+                          )}
+                          {currentImage.lens && (
+                            <div>
+                              <span className="text-gray-500 block">Lente</span>
+                              <span>{currentImage.lens}</span>
+                            </div>
+                          )}
+                          {currentImage.focalLength && (
+                            <div>
+                              <span className="text-gray-500 block">Distância Focal</span>
+                              <span>{currentImage.focalLength}</span>
+                            </div>
+                          )}
+                          {currentImage.aperture && (
+                            <div>
+                              <span className="text-gray-500 block">Abertura</span>
+                              <span>{currentImage.aperture}</span>
+                            </div>
+                          )}
+                          {currentImage.shutterSpeed && (
+                            <div>
+                              <span className="text-gray-500 block">Velocidade</span>
+                              <span>{currentImage.shutterSpeed}</span>
+                            </div>
+                          )}
+                          {currentImage.iso && (
+                            <div>
+                              <span className="text-gray-500 block">ISO</span>
+                              <span>{currentImage.iso}</span>
+                            </div>
+                          )}
+                        </div>
+                      </details>
                     )}
                   </div>
                 )}

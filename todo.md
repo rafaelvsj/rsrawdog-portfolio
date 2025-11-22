@@ -111,19 +111,19 @@
 
 ## Metadados EXIF
 - [x] Adicionar campos de metadados EXIF no schema (câmera, lente, ISO, abertura, velocidade, focal)
-- [ ] Criar backend para extração automática de EXIF no upload
-- [ ] Adicionar toggle "Exibir dados técnicos" no formulário de imagens
-- [ ] Implementar aviso quando arquivo não contém metadados
-- [ ] Criar interface discreta de exibição de EXIF no lightbox
+- [x] Integrar processamento ao endpoint de upload (EXIF + otimização)
+- [x] Adicionar toggle "Exibir dados técnicos" no formulário de imagens
+- [x] Implementar aviso quando arquivo não contém metadados
+- [x] Criar interface discreta de exibição de EXIF no lightbox
 
 ## Otimização de Imagens
-- [ ] Implementar geração de múltiplas versões (thumbnail, média, original)
-- [ ] Adicionar compressão inteligente mantendo qualidade visual
-- [ ] Atualizar upload para gerar e armazenar todas as versões
+- [x] Implementar geração de múltiplas versões (thumbnail, média, original)
+- [x] Adicionar compressão inteligente mantendo qualidade visual
+- [x] Atualizar upload para gerar e armazenar todas as versões
 - [ ] Atualizar frontend para servir versão apropriada por contexto
 
 ## Drag-and-Drop
-- [ ] Adicionar biblioteca de drag-and-drop (dnd-kit ou react-beautiful-dnd)
+- [x] Instalar biblioteca dnd-kit
 - [ ] Implementar reordenação de coleções com drag-and-drop
 - [ ] Implementar reordenação de imagens com drag-and-drop
 - [ ] Adicionar feedback visual durante arraste

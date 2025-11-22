@@ -158,7 +158,25 @@ export async function getAllImages() {
   return db.select().from(images).orderBy(images.createdAt);
 }
 
-export async function createImage(data: { collectionId?: number; title?: string; description?: string; imageUrl: string; thumbnailUrl?: string; fileKey: string; width?: number; height?: number; fileSize?: number }) {
+export async function createImage(data: { 
+  collectionId?: number; 
+  title?: string; 
+  description?: string; 
+  imageUrl: string; 
+  thumbnailUrl?: string; 
+  mediumUrl?: string;
+  fileKey: string; 
+  width?: number; 
+  height?: number; 
+  fileSize?: number;
+  showExif?: number;
+  camera?: string;
+  lens?: string;
+  focalLength?: string;
+  aperture?: string;
+  shutterSpeed?: string;
+  iso?: string;
+}) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const { images } = await import("../drizzle/schema");

@@ -8,14 +8,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
-import { Loader2, Upload, Star, Eye, EyeOff, Trash2 } from "lucide-react";
+import { Loader2, Upload, Star, Eye, EyeOff, Trash2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 
 export default function AdminImages() {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [uploadData, setUploadData] = useState({ title: "", description: "", collectionId: "" });
+  const [uploadData, setUploadData] = useState({ title: '', description: '', collectionId: '', showExif: false });
+  const [exifWarning, setExifWarning] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const utils = trpc.useUtils();
@@ -28,7 +29,8 @@ export default function AdminImages() {
       setIsUploadOpen(false);
       setSelectedFile(null);
       setPreviewUrl(null);
-      setUploadData({ title: "", description: "", collectionId: "" });
+      setUploadData({ title: '', description: '', collectionId: '', showExif: false });
+      setExifWarning(null);
       toast.success("Imagem enviada com sucesso!");
     },
     onError: (error) => {
@@ -80,6 +82,7 @@ export default function AdminImages() {
       title: uploadData.title || selectedFile.name,
       description: uploadData.description,
       collectionId: uploadData.collectionId ? parseInt(uploadData.collectionId) : undefined,
+      showExif: uploadData.showExif,
     });
   };
 
@@ -174,6 +177,24 @@ export default function AdminImages() {
                   </SelectContent>
                 </Select>
               </div>
+              <div className="flex items-center space-x-2 p-4 bg-muted rounded-lg">
+                <input
+                  type="checkbox"
+                  id="showExif"
+                  checked={uploadData.showExif}
+                  onChange={(e) => setUploadData({ ...uploadData, showExif: e.target.checked })}
+                  className="w-4 h-4 cursor-pointer"
+                />
+                <Label htmlFor="showExif" className="cursor-pointer font-normal">
+                  Exibir dados técnicos da câmera (EXIF)
+                </Label>
+              </div>
+              {exifWarning && (
+                <div className="flex items-start gap-2 p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+                  <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-500 flex-shrink-0 mt-0.5" />
+                  <p className="text-sm text-yellow-800 dark:text-yellow-200">{exifWarning}</p>
+                </div>
+              )}
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setIsUploadOpen(false)}>Cancelar</Button>

@@ -93,27 +93,56 @@ export const appRouter = router({
         const input = val as Record<string, unknown>;
         if (typeof input.fileData !== 'string') throw new Error('fileData is required');
         if (typeof input.fileName !== 'string') throw new Error('fileName is required');
-        return { fileData: input.fileData, fileName: input.fileName, collectionId: input.collectionId as number | undefined, title: input.title as string | undefined, description: input.description as string | undefined };
+        return { 
+          fileData: input.fileData, 
+          fileName: input.fileName, 
+          collectionId: input.collectionId as number | undefined, 
+          title: input.title as string | undefined, 
+          description: input.description as string | undefined,
+          showExif: input.showExif as boolean | undefined,
+        };
       })
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== 'admin') throw new Error('Unauthorized');
         const { storagePut } = await import("./storage");
+        const { processImage } = await import("./imageProcessing");
         
-        // Decode base64 and upload to S3
+        // Decode base64
         const base64Data = input.fileData.split(',')[1] || input.fileData;
         const buffer = Buffer.from(base64Data, 'base64');
-        const randomSuffix = Math.random().toString(36).substring(7);
-        const fileKey = `images/${input.fileName}-${randomSuffix}`;
-        const { url } = await storagePut(fileKey, buffer, 'image/jpeg');
         
-        // Save to database
+        // Process image: extract EXIF and generate multiple versions
+        const processed = await processImage(buffer);
+        
+        // Upload all versions to S3
+        const randomSuffix = Math.random().toString(36).substring(7);
+        const baseKey = `images/${input.fileName.replace(/\.[^/.]+$/, '')}-${randomSuffix}`;
+        
+        const [originalResult, mediumResult, thumbnailResult] = await Promise.all([
+          storagePut(`${baseKey}-original.jpg`, processed.original, 'image/jpeg'),
+          storagePut(`${baseKey}-medium.jpg`, processed.medium, 'image/jpeg'),
+          storagePut(`${baseKey}-thumb.jpg`, processed.thumbnail, 'image/jpeg'),
+        ]);
+        
+        // Save to database with EXIF data
         const { createImage } = await import("./db");
         return createImage({
-          imageUrl: url,
-          fileKey,
+          imageUrl: originalResult.url,
+          mediumUrl: mediumResult.url,
+          thumbnailUrl: thumbnailResult.url,
+          fileKey: `${baseKey}-original.jpg`,
+          width: processed.width,
+          height: processed.height,
           collectionId: input.collectionId,
           title: input.title,
           description: input.description,
+          showExif: input.showExif ? 1 : 0,
+          camera: processed.exif?.camera,
+          lens: processed.exif?.lens,
+          focalLength: processed.exif?.focalLength,
+          aperture: processed.exif?.aperture,
+          shutterSpeed: processed.exif?.shutterSpeed,
+          iso: processed.exif?.iso,
         });
       }),
     update: protectedProcedure
