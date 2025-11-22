@@ -60,3 +60,6 @@
 - [x] Atualizar todas as páginas públicas para usar sistema de tradução
 - [x] Atualizar painel admin para traduzir conteúdo automaticamente
 - [x] Testar tradução automática de legendas e posts
+
+## UX Improvements
+- [x] Adicionar botão "Admin" no menu público (visível apenas para admins logados)

@@ -7,9 +7,12 @@ import { useLocation } from "wouter";
 import { APP_TITLE } from "@/const";
 import LanguageSelector from "@/components/LanguageSelector";
 import TranslatedText from "@/components/TranslatedText";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { Settings } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 export default function Gallery() {
+  const { user } = useAuth();
   const [location] = useLocation();
   const searchParams = new URLSearchParams(location.split('?')[1]);
   const collectionSlug = searchParams.get('collection');
@@ -42,6 +45,12 @@ export default function Gallery() {
               Contato
             </Link>
             <LanguageSelector />
+            {user?.role === 'admin' && (
+              <Link href="/admin" className="flex items-center gap-2 text-sm uppercase tracking-wider hover:text-primary transition-colors border border-primary/30 px-3 py-1 rounded">
+                <Settings className="w-4 h-4" />
+                <span className="hidden sm:inline">Admin</span>
+              </Link>
+            )}
           </div>
         </div>
       </nav>
