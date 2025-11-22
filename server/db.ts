@@ -89,4 +89,140 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Collections queries
+export async function getAllCollections() {
+  const db = await getDb();
+  if (!db) return [];
+  const { collections } = await import("../drizzle/schema");
+  return db.select().from(collections).orderBy(collections.displayOrder);
+}
+
+export async function getVisibleCollections() {
+  const db = await getDb();
+  if (!db) return [];
+  const { collections } = await import("../drizzle/schema");
+  const { eq } = await import("drizzle-orm");
+  return db.select().from(collections).where(eq(collections.isVisible, 1)).orderBy(collections.displayOrder);
+}
+
+export async function getCollectionBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const { collections } = await import("../drizzle/schema");
+  const result = await db.select().from(collections).where(eq(collections.slug, slug)).limit(1);
+  return result[0];
+}
+
+export async function createCollection(data: { name: string; slug: string; description?: string; coverImageUrl?: string }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { collections } = await import("../drizzle/schema");
+  const result = await db.insert(collections).values(data);
+  return result;
+}
+
+export async function updateCollection(id: number, data: Partial<{ name: string; slug: string; description: string; coverImageUrl: string; displayOrder: number; isVisible: number }>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { collections } = await import("../drizzle/schema");
+  await db.update(collections).set(data).where(eq(collections.id, id));
+}
+
+export async function deleteCollection(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { collections } = await import("../drizzle/schema");
+  await db.delete(collections).where(eq(collections.id, id));
+}
+
+// Images queries
+export async function getImagesByCollection(collectionId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  const { images } = await import("../drizzle/schema");
+  return db.select().from(images).where(eq(images.collectionId, collectionId)).orderBy(images.displayOrder);
+}
+
+export async function getFeaturedImages() {
+  const db = await getDb();
+  if (!db) return [];
+  const { images } = await import("../drizzle/schema");
+  const { and } = await import("drizzle-orm");
+  return db.select().from(images).where(and(eq(images.isFeatured, 1), eq(images.isVisible, 1))).orderBy(images.displayOrder);
+}
+
+export async function getAllImages() {
+  const db = await getDb();
+  if (!db) return [];
+  const { images } = await import("../drizzle/schema");
+  return db.select().from(images).orderBy(images.createdAt);
+}
+
+export async function createImage(data: { collectionId?: number; title?: string; description?: string; imageUrl: string; thumbnailUrl?: string; fileKey: string; width?: number; height?: number; fileSize?: number }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { images } = await import("../drizzle/schema");
+  const result = await db.insert(images).values(data);
+  return result;
+}
+
+export async function updateImage(id: number, data: Partial<{ title: string; description: string; collectionId: number; displayOrder: number; isVisible: number; isFeatured: number }>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { images } = await import("../drizzle/schema");
+  await db.update(images).set(data).where(eq(images.id, id));
+}
+
+export async function deleteImage(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { images } = await import("../drizzle/schema");
+  await db.delete(images).where(eq(images.id, id));
+}
+
+// Site settings queries
+export async function getSetting(key: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const { siteSettings } = await import("../drizzle/schema");
+  const result = await db.select().from(siteSettings).where(eq(siteSettings.key, key)).limit(1);
+  return result[0];
+}
+
+export async function getAllSettings() {
+  const db = await getDb();
+  if (!db) return [];
+  const { siteSettings } = await import("../drizzle/schema");
+  return db.select().from(siteSettings);
+}
+
+export async function upsertSetting(key: string, value: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { siteSettings } = await import("../drizzle/schema");
+  await db.insert(siteSettings).values({ key, value }).onDuplicateKeyUpdate({ set: { value } });
+}
+
+// Contact messages queries
+export async function createContactMessage(data: { name: string; email: string; message: string }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { contactMessages } = await import("../drizzle/schema");
+  const result = await db.insert(contactMessages).values(data);
+  return result;
+}
+
+export async function getAllContactMessages() {
+  const db = await getDb();
+  if (!db) return [];
+  const { contactMessages } = await import("../drizzle/schema");
+  const { desc } = await import("drizzle-orm");
+  return db.select().from(contactMessages).orderBy(desc(contactMessages.createdAt));
+}
+
+export async function markMessageAsRead(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const { contactMessages } = await import("../drizzle/schema");
+  await db.update(contactMessages).set({ isRead: 1 }).where(eq(contactMessages.id, id));
+}

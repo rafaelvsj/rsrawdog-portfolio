@@ -1,0 +1,49 @@
+# RSrawdog Portfolio - TODO
+
+## Banco de Dados
+- [x] Criar tabela de coleções (collections)
+- [x] Criar tabela de imagens (images)
+- [x] Criar tabela de configurações do site (site_settings)
+- [x] Criar tabela de mensagens de contato (contact_messages)
+
+## Backend (tRPC Routers)
+- [x] Router de coleções: criar, listar, editar, deletar, reordenar
+- [x] Router de imagens: upload, listar, editar metadados, deletar, associar a coleções
+- [x] Router de configurações: sobre, layout preferences, social links
+- [x] Router de contato: enviar mensagem, listar mensagens (admin)
+
+## Painel Administrativo
+- [x] Layout do dashboard com sidebar
+- [x] Página de gerenciamento de coleções
+- [x] Página de upload e gerenciamento de imagens
+- [ ] Interface de drag-and-drop para reordenar coleções e imagens
+- [x] Página de configurações do site (sobre, biografia, redes sociais)
+- [x] Página de mensagens de contato recebidas
+- [ ] Seletor de layout para homepage (grid, masonry, carousel)
+
+## Frontend Público
+- [x] Landing page com hero section e imagens destacadas
+- [x] Página de galeria com filtro por coleções
+- [x] Visualização de imagem em lightbox
+- [x] Página "Sobre" com biografia do fotógrafo
+- [x] Página de contato com formulário
+- [x] Proteção de imagens (desabilitar clique direito, marca d'água)
+- [ ] Navegação responsiva com menu hamburger
+
+## Estética e Design
+- [x] Implementar paleta de cores minimalista (preto, branco, dourado)
+- [x] Adicionar fontes sofisticadas (serif para títulos, sans-serif para corpo)
+- [x] Aplicar espaçamento generoso e layout clean
+- [x] Animações sutis (fade-in, parallax)
+- [x] Design responsivo para mobile e tablet
+
+## Testes
+- [x] Testes de backend para routers de coleções
+- [x] Testes de backend para routers de imagens
+- [x] Testes de backend para routers de configurações
+- [x] Testes de backend para router de contato
+
+## Integração e Deploy
+- [x] Preparar para integração futura com redes sociais
+- [ ] Criar checkpoint final
+- [x] Documentação de uso do painel administrativo

@@ -5,14 +5,51 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import DashboardLayout from "./components/DashboardLayout";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminCollections from "./pages/AdminCollections";
+import AdminImages from "./pages/AdminImages";
+import AdminMessages from "./pages/AdminMessages";
+import AdminSettings from "./pages/AdminSettings";
+import PublicHome from "./pages/PublicHome";
+import Gallery from "./pages/Gallery";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={PublicHome} />
+      <Route path="/gallery" component={Gallery} />
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/admin">
+        <DashboardLayout>
+          <AdminDashboard />
+        </DashboardLayout>
+      </Route>
+      <Route path="/admin/collections">
+        <DashboardLayout>
+          <AdminCollections />
+        </DashboardLayout>
+      </Route>
+      <Route path="/admin/images">
+        <DashboardLayout>
+          <AdminImages />
+        </DashboardLayout>
+      </Route>
+      <Route path="/admin/messages">
+        <DashboardLayout>
+          <AdminMessages />
+        </DashboardLayout>
+      </Route>
+      <Route path="/admin/settings">
+        <DashboardLayout>
+          <AdminSettings />
+        </DashboardLayout>
+      </Route>
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );

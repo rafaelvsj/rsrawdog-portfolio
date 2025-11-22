@@ -1,0 +1,169 @@
+import { trpc } from "@/lib/trpc";
+import { Button } from "@/components/ui/button";
+import { Loader2, ChevronDown } from "lucide-react";
+import { Link } from "wouter";
+import { APP_TITLE } from "@/const";
+
+export default function PublicHome() {
+  const { data: featuredImages, isLoading: loadingFeatured } = trpc.images.featured.useQuery();
+  const { data: collections, isLoading: loadingCollections } = trpc.collections.list.useQuery();
+  const { data: settings } = trpc.settings.get.useQuery();
+
+  const scrollToGallery = () => {
+    document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/10">
+        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+          <Link href="/">
+            <a className="text-2xl font-light tracking-wider">{APP_TITLE}</a>
+          </Link>
+          <div className="flex items-center gap-8">
+            <Link href="/gallery">
+              <a className="text-sm uppercase tracking-wider hover:text-primary transition-colors">Galeria</a>
+            </Link>
+            <Link href="/about">
+              <a className="text-sm uppercase tracking-wider hover:text-primary transition-colors">Sobre</a>
+            </Link>
+            <Link href="/contact">
+              <a className="text-sm uppercase tracking-wider hover:text-primary transition-colors">Contato</a>
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        {featuredImages && featuredImages.length > 0 && (
+          <div className="absolute inset-0">
+            <img
+              src={featuredImages[0].imageUrl}
+              alt=""
+              className="w-full h-full object-cover opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black" />
+          </div>
+        )}
+        <div className="relative z-10 text-center px-6">
+          <h1 className="text-6xl md:text-8xl font-light tracking-wider mb-6">
+            {APP_TITLE}
+          </h1>
+          <p className="text-xl md:text-2xl font-light tracking-wide text-gray-300 mb-12">
+            {settings?.about_title || "Fotografia de Paisagens"}
+          </p>
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={scrollToGallery}
+            className="border-white/30 bg-transparent hover:bg-white hover:text-black text-white transition-all"
+          >
+            Explorar Portfólio
+            <ChevronDown className="ml-2 w-5 h-5" />
+          </Button>
+        </div>
+        <button
+          onClick={scrollToGallery}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
+        >
+          <ChevronDown className="w-8 h-8 text-white/60" />
+        </button>
+      </section>
+
+      {/* Featured Images Section */}
+      <section id="gallery" className="py-24 px-6">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-light tracking-wider mb-4">
+              Fotografias em Destaque
+            </h2>
+            <p className="text-gray-400 text-lg">Seleção das melhores imagens do portfólio</p>
+          </div>
+
+          {loadingFeatured ? (
+            <div className="flex items-center justify-center py-20">
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
+            </div>
+          ) : featuredImages && featuredImages.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredImages.map((image) => (
+                <div
+                  key={image.id}
+                  className="group relative aspect-square overflow-hidden bg-gray-900 cursor-pointer"
+                >
+                  <img
+                    src={image.imageUrl}
+                    alt={image.title || ""}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="text-center px-6">
+                      {image.title && (
+                        <h3 className="text-xl font-light tracking-wide mb-2">{image.title}</h3>
+                      )}
+                      {image.description && (
+                        <p className="text-sm text-gray-300">{image.description}</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-20">
+              <p className="text-gray-400">Nenhuma imagem em destaque no momento.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Collections Section */}
+      {collections && collections.length > 0 && (
+        <section className="py-24 px-6 bg-gray-950">
+          <div className="container mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-light tracking-wider mb-4">Coleções</h2>
+              <p className="text-gray-400 text-lg">Explore as diferentes séries fotográficas</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {collections.map((collection) => (
+                <Link key={collection.id} href={`/gallery?collection=${collection.slug}`}>
+                  <a className="group block">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-gray-900 mb-4">
+                      {collection.coverImageUrl && (
+                        <img
+                          src={collection.coverImageUrl}
+                          alt={collection.name}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                      <div className="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 className="text-2xl font-light tracking-wide">{collection.name}</h3>
+                      </div>
+                    </div>
+                    {collection.description && (
+                      <p className="text-gray-400 text-sm">{collection.description}</p>
+                    )}
+                  </a>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-white/10">
+        <div className="container mx-auto text-center">
+          <p className="text-gray-400 text-sm">
+            © {new Date().getFullYear()} {APP_TITLE}. Todos os direitos reservados.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
