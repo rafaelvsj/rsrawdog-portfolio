@@ -7,13 +7,33 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
-import { Loader2, Plus, Pencil, Trash2 } from "lucide-react";
+import { Loader2, Plus, Pencil, Trash2, Image as ImageIcon } from "lucide-react";
 import { toast } from "sonner";
+import { slugify } from "@/lib/slugify";
+import { CoverImageSelector } from "@/components/CoverImageSelector";
 
 export default function AdminCollections() {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [formData, setFormData] = useState({ name: "", slug: "", description: "", coverImageUrl: "" });
+  const [isSlugManuallyEdited, setIsSlugManuallyEdited] = useState(false);
+  const [coverSelectorOpen, setCoverSelectorOpen] = useState(false);
+  const [selectedCollectionForCover, setSelectedCollectionForCover] = useState<{ id: number; coverUrl: string | null } | null>(null);
+
+  // Auto-gera slug quando o nome muda (apenas se slug não foi editado manualmente)
+  const handleNameChange = (name: string) => {
+    setFormData(prev => ({
+      ...prev,
+      name,
+      slug: isSlugManuallyEdited ? prev.slug : slugify(name)
+    }));
+  };
+
+  // Marca que o slug foi editado manualmente
+  const handleSlugChange = (slug: string) => {
+    setIsSlugManuallyEdited(true);
+    setFormData(prev => ({ ...prev, slug: slugify(slug) }));
+  };
 
   const utils = trpc.useUtils();
   const { data: collections, isLoading } = trpc.collections.listAll.useQuery();
@@ -23,6 +43,7 @@ export default function AdminCollections() {
       utils.collections.listAll.invalidate();
       setIsCreateOpen(false);
       setFormData({ name: "", slug: "", description: "", coverImageUrl: "" });
+      setIsSlugManuallyEdited(false);
       toast.success("Coleção criada com sucesso!");
     },
     onError: (error) => {
@@ -102,7 +123,7 @@ export default function AdminCollections() {
                 <Input
                   id="name"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) => handleNameChange(e.target.value)}
                   placeholder="Ex: Paisagens"
                 />
               </div>
@@ -111,9 +132,13 @@ export default function AdminCollections() {
                 <Input
                   id="slug"
                   value={formData.slug}
-                  onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
-                  placeholder="Ex: paisagens"
+                  onChange={(e) => handleSlugChange(e.target.value)}
+                  placeholder="Gerado automaticamente..."
+                  className="font-mono text-sm"
                 />
+                <p className="text-xs text-muted-foreground mt-1">
+                  URL: /gallery?collection={formData.slug || 'slug-da-colecao'}
+                </p>
               </div>
               <div>
                 <Label htmlFor="description">Descrição</Label>
@@ -164,8 +189,16 @@ export default function AdminCollections() {
                       onCheckedChange={() => handleToggleVisibility(collection.id, collection.isVisible)}
                     />
                   </div>
-                  <Button variant="ghost" size="icon" onClick={() => toast.info("Edição em desenvolvimento")}>
-                    <Pencil className="w-4 h-4" />
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    onClick={() => {
+                      setSelectedCollectionForCover({ id: collection.id, coverUrl: collection.coverImageUrl });
+                      setCoverSelectorOpen(true);
+                    }}
+                    title="Selecionar foto de capa"
+                  >
+                    <ImageIcon className="w-4 h-4" />
                   </Button>
                   <Button variant="ghost" size="icon" onClick={() => handleDelete(collection.id)}>
                     <Trash2 className="w-4 h-4" />
@@ -176,6 +209,19 @@ export default function AdminCollections() {
           </Card>
         ))}
       </div>
+
+      {/* Seletor de Foto de Capa */}
+      {selectedCollectionForCover && (
+        <CoverImageSelector
+          collectionId={selectedCollectionForCover.id}
+          currentCoverUrl={selectedCollectionForCover.coverUrl}
+          isOpen={coverSelectorOpen}
+          onClose={() => {
+            setCoverSelectorOpen(false);
+            setSelectedCollectionForCover(null);
+          }}
+        />
+      )}
     </div>
   );
 }

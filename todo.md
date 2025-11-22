@@ -102,3 +102,9 @@
 
 ## Correções de Texto
 - [x] Atualizar subtítulo: "A vida sob minha ótica" (remover artigo "a")
+
+## Melhorias de UX - Gerenciamento de Coleções
+- [x] Implementar geração automática de slug (remove acentos, espaços, caracteres especiais)
+- [x] Atualizar formulário de coleções com auto-preenchimento de slug
+- [x] Criar seletor visual de foto de capa para coleções
+- [x] Adicionar backend para atualizar foto de capa da coleção
