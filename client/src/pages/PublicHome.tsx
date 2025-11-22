@@ -25,9 +25,9 @@ export default function PublicHome() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/10">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-light tracking-wider">
-            {APP_TITLE}
-          </Link>
+          <div className="w-12 h-12">
+            {/* Espaço reservado para logo futura */}
+          </div>
           <div className="flex items-center gap-6">
             <Link href="/gallery" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
               {t.navGallery}
@@ -62,13 +62,17 @@ export default function PublicHome() {
           </div>
         )}
         <div className="relative z-10 text-center px-6">
-          <h1 className="text-6xl md:text-8xl font-light tracking-wider mb-2">
+          <h1 className="text-5xl md:text-7xl font-serif font-thin tracking-[0.3em] uppercase mb-4 text-white">
             {t.heroName}
           </h1>
-          <h2 className="text-4xl md:text-5xl font-light tracking-wide text-primary/90 mb-6">
-            {t.heroTitle}
-          </h2>
-          <p className="text-xl md:text-2xl font-light tracking-wide text-gray-300 mb-12 italic">
+          <div className="flex items-center justify-center gap-4 mb-3">
+            <div className="h-px w-16 bg-primary/50"></div>
+            <h2 className="text-2xl md:text-3xl font-serif font-light tracking-[0.2em] text-primary italic">
+              {t.heroTitle}
+            </h2>
+            <div className="h-px w-16 bg-primary/50"></div>
+          </div>
+          <p className="text-base md:text-lg font-sans font-light tracking-wide text-gray-400 mb-12 italic">
             {t.heroSubtitle}
           </p>
           <Button

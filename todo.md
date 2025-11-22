@@ -95,3 +95,7 @@
 - [x] Atualizar hero section: "Rafael Sanches" (linha 1) + "Portfólio Fotográfico" (linha 2, traduzível)
 - [x] Adicionar subtítulo traduzível: "A vida sob a minha ótica"
 - [x] Testar traduções em PT/ES/EN (funcionando perfeitamente)
+
+## Melhorias Visuais
+- [x] Remover texto do menu superior (preparar espaço para logo)
+- [x] Melhorar tipografia da hero section (elegância clássica profissional)
