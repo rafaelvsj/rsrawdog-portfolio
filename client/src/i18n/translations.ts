@@ -10,7 +10,7 @@ export const translations = {
     // Hero Section
     heroName: "Rafael Sanches",
     heroTitle: "Portfólio Fotográfico",
-    heroSubtitle: "A vida sob a minha ótica",
+    heroSubtitle: "A vida sob minha ótica",
     heroButton: "Explorar Portfólio",
     
     // Navigation

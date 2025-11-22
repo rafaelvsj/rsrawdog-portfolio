@@ -99,3 +99,6 @@
 ## Melhorias Visuais
 - [x] Remover texto do menu superior (preparar espaço para logo)
 - [x] Melhorar tipografia da hero section (elegância clássica profissional)
+
+## Correções de Texto
+- [x] Atualizar subtítulo: "A vida sob minha ótica" (remover artigo "a")
