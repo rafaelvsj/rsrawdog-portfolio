@@ -53,6 +53,7 @@ export const images = mysqlTable("images", {
   description: text("description"),
   imageUrl: text("image_url").notNull(),
   thumbnailUrl: text("thumbnail_url"),
+  mediumUrl: text("medium_url"),
   fileKey: varchar("file_key", { length: 500 }).notNull(),
   width: int("width"),
   height: int("height"),
@@ -60,6 +61,14 @@ export const images = mysqlTable("images", {
   displayOrder: int("display_order").default(0).notNull(),
   isVisible: int("is_visible").default(1).notNull(),
   isFeatured: int("is_featured").default(0).notNull(),
+  // EXIF metadata
+  showExif: int("show_exif").default(0).notNull(),
+  camera: varchar("camera", { length: 255 }),
+  lens: varchar("lens", { length: 255 }),
+  focalLength: varchar("focal_length", { length: 50 }),
+  aperture: varchar("aperture", { length: 50 }),
+  shutterSpeed: varchar("shutter_speed", { length: 50 }),
+  iso: varchar("iso", { length: 50 }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
 });

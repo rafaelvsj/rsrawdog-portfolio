@@ -108,3 +108,23 @@
 - [x] Atualizar formulário de coleções com auto-preenchimento de slug
 - [x] Criar seletor visual de foto de capa para coleções
 - [x] Adicionar backend para atualizar foto de capa da coleção
+
+## Metadados EXIF
+- [x] Adicionar campos de metadados EXIF no schema (câmera, lente, ISO, abertura, velocidade, focal)
+- [ ] Criar backend para extração automática de EXIF no upload
+- [ ] Adicionar toggle "Exibir dados técnicos" no formulário de imagens
+- [ ] Implementar aviso quando arquivo não contém metadados
+- [ ] Criar interface discreta de exibição de EXIF no lightbox
+
+## Otimização de Imagens
+- [ ] Implementar geração de múltiplas versões (thumbnail, média, original)
+- [ ] Adicionar compressão inteligente mantendo qualidade visual
+- [ ] Atualizar upload para gerar e armazenar todas as versões
+- [ ] Atualizar frontend para servir versão apropriada por contexto
+
+## Drag-and-Drop
+- [ ] Adicionar biblioteca de drag-and-drop (dnd-kit ou react-beautiful-dnd)
+- [ ] Implementar reordenação de coleções com drag-and-drop
+- [ ] Implementar reordenação de imagens com drag-and-drop
+- [ ] Adicionar feedback visual durante arraste
+- [ ] Salvar ordem automaticamente após soltar
