@@ -15,6 +15,13 @@
       "when": 1763828682468,
       "tag": "0001_misty_shen",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1763830774596,
+      "tag": "0002_slim_wendell_rand",
+      "breakpoints": true
     }
   ]
 }

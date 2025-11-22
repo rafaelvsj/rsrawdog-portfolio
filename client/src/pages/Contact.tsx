@@ -2,12 +2,13 @@ import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { Loader2, Send, CheckCircle } from "lucide-react";
 import { Link } from "wouter";
 import { APP_TITLE } from "@/const";
 import { toast } from "sonner";
+import LanguageSelector from "@/components/LanguageSelector";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -53,6 +54,7 @@ export default function Contact() {
             <Link href="/contact" className="text-sm uppercase tracking-wider text-primary">
               Contato
             </Link>
+            <LanguageSelector />
           </div>
         </div>
       </nav>

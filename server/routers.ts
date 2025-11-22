@@ -202,6 +202,54 @@ export const appRouter = router({
         return markMessageAsRead(input.id);
       }),
   }),
+
+  translate: router({
+    text: publicProcedure
+      .input((val: unknown) => {
+        if (typeof val !== 'object' || val === null) throw new Error('Invalid input');
+        const input = val as Record<string, unknown>;
+        if (typeof input.text !== 'string') throw new Error('text is required');
+        if (typeof input.targetLanguage !== 'string' || !['pt', 'es', 'en'].includes(input.targetLanguage)) {
+          throw new Error('targetLanguage must be pt, es, or en');
+        }
+        const sourceLanguage = typeof input.sourceLanguage === 'string' ? input.sourceLanguage : 'pt';
+        const contentType = typeof input.contentType === 'string' ? input.contentType : 'general';
+        const contentId = typeof input.contentId === 'number' ? input.contentId : undefined;
+        return { text: input.text, targetLanguage: input.targetLanguage as 'pt' | 'es' | 'en', sourceLanguage: sourceLanguage as 'pt' | 'es' | 'en', contentType, contentId };
+      })
+      .mutation(async ({ input }) => {
+        const { translateText } = await import("./translation");
+        const translated = await translateText(
+          input.text,
+          input.targetLanguage,
+          input.sourceLanguage,
+          input.contentType,
+          input.contentId
+        );
+        return { translatedText: translated };
+      }),
+
+    batch: publicProcedure
+      .input((val: unknown) => {
+        if (typeof val !== 'object' || val === null) throw new Error('Invalid input');
+        const input = val as Record<string, unknown>;
+        if (!Array.isArray(input.texts)) throw new Error('texts must be an array');
+        if (typeof input.targetLanguage !== 'string' || !['pt', 'es', 'en'].includes(input.targetLanguage)) {
+          throw new Error('targetLanguage must be pt, es, or en');
+        }
+        const sourceLanguage = typeof input.sourceLanguage === 'string' ? input.sourceLanguage : 'pt';
+        return { texts: input.texts, targetLanguage: input.targetLanguage as 'pt' | 'es' | 'en', sourceLanguage: sourceLanguage as 'pt' | 'es' | 'en' };
+      })
+      .mutation(async ({ input }) => {
+        const { translateBatch } = await import("./translation");
+        const translations = await translateBatch(
+          input.texts,
+          input.targetLanguage,
+          input.sourceLanguage
+        );
+        return { translations };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

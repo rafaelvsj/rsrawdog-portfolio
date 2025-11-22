@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Loader2, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 import { APP_TITLE } from "@/const";
+import LanguageSelector from "@/components/LanguageSelector";
+import TranslatedText from "@/components/TranslatedText";
 
 export default function PublicHome() {
   const { data: featuredImages, isLoading: loadingFeatured } = trpc.images.featured.useQuery();
@@ -21,7 +23,7 @@ export default function PublicHome() {
           <Link href="/" className="text-2xl font-light tracking-wider">
             {APP_TITLE}
           </Link>
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6">
             <Link href="/gallery" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
               Galeria
             </Link>
@@ -31,6 +33,7 @@ export default function PublicHome() {
             <Link href="/contact" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
               Contato
             </Link>
+            <LanguageSelector />
           </div>
         </div>
       </nav>
@@ -101,10 +104,18 @@ export default function PublicHome() {
                   <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <div className="text-center px-6">
                       {image.title && (
-                        <h3 className="text-xl font-light tracking-wide mb-2">{image.title}</h3>
+                        <TranslatedText 
+                          as="h3" 
+                          text={image.title} 
+                          className="text-xl font-light tracking-wide mb-2" 
+                        />
                       )}
                       {image.description && (
-                        <p className="text-sm text-gray-300">{image.description}</p>
+                        <TranslatedText 
+                          as="p" 
+                          text={image.description} 
+                          className="text-sm text-gray-300" 
+                        />
                       )}
                     </div>
                   </div>
@@ -141,11 +152,19 @@ export default function PublicHome() {
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                       <div className="absolute bottom-0 left-0 right-0 p-6">
-                        <h3 className="text-2xl font-light tracking-wide">{collection.name}</h3>
+                        <TranslatedText 
+                          as="h3" 
+                          text={collection.name} 
+                          className="text-2xl font-light tracking-wide" 
+                        />
                       </div>
                     </div>
                     {collection.description && (
-                      <p className="text-gray-400 text-sm">{collection.description}</p>
+                      <TranslatedText 
+                        as="p" 
+                        text={collection.description} 
+                        className="text-gray-400 text-sm" 
+                      />
                     )}
                 </Link>
               ))}

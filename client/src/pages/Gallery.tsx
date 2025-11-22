@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
-import { Button } from "@/components/ui/button";
 import { Loader2, X } from "lucide-react";
-import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { APP_TITLE } from "@/const";
+import LanguageSelector from "@/components/LanguageSelector";
+import TranslatedText from "@/components/TranslatedText";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 export default function Gallery() {
@@ -38,6 +41,7 @@ export default function Gallery() {
             <Link href="/contact" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
               Contato
             </Link>
+            <LanguageSelector />
           </div>
         </div>
       </nav>
@@ -92,10 +96,18 @@ export default function Gallery() {
                   <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <div className="text-center px-6">
                       {image.title && (
-                        <h3 className="text-xl font-light tracking-wide mb-2">{image.title}</h3>
+                        <TranslatedText 
+                          as="h3" 
+                          text={image.title} 
+                          className="text-xl font-light tracking-wide mb-2" 
+                        />
                       )}
                       {image.description && (
-                        <p className="text-sm text-gray-300 line-clamp-3">{image.description}</p>
+                        <TranslatedText 
+                          as="p" 
+                          text={image.description} 
+                          className="text-sm text-gray-300" 
+                        />
                       )}
                     </div>
                   </div>

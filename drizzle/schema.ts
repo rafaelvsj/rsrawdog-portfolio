@@ -95,3 +95,21 @@ export const contactMessages = mysqlTable("contact_messages", {
 
 export type ContactMessage = typeof contactMessages.$inferSelect;
 export type InsertContactMessage = typeof contactMessages.$inferInsert;
+
+/**
+ * Tabela de cache de traduções automáticas
+ * Armazena traduções de conteúdo dinâmico (títulos, descrições, biografias)
+ */
+export const translations = mysqlTable("translations", {
+  id: int("id").autoincrement().primaryKey(),
+  sourceText: text("source_text").notNull(),
+  sourceLanguage: varchar("source_language", { length: 5 }).notNull().default("pt"),
+  targetLanguage: varchar("target_language", { length: 5 }).notNull(),
+  translatedText: text("translated_text").notNull(),
+  contentType: varchar("content_type", { length: 50 }).notNull(),
+  contentId: int("content_id"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type Translation = typeof translations.$inferSelect;
+export type InsertTranslation = typeof translations.$inferInsert;

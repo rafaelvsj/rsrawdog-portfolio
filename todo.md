@@ -50,3 +50,13 @@
 
 ## Correções de Bugs
 - [x] Corrigir erro de <a> aninhado na página inicial (PublicHome)
+
+## Internacionalização (i18n)
+- [ ] Atualizar nome do portfólio para "Rafael Sanches" (via Settings UI)
+- [x] Implementar sistema de detecção automática de idioma do navegador
+- [x] Criar seletor manual de idioma (PT/ES/EN)
+- [x] Implementar backend de tradução automática usando LLM
+- [x] Criar cache de traduções no banco de dados
+- [x] Atualizar todas as páginas públicas para usar sistema de tradução
+- [x] Atualizar painel admin para traduzir conteúdo automaticamente
+- [x] Testar tradução automática de legendas e posts

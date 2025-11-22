@@ -2,6 +2,8 @@ import { trpc } from "@/lib/trpc";
 import { Loader2 } from "lucide-react";
 import { Link } from "wouter";
 import { APP_TITLE } from "@/const";
+import LanguageSelector from "@/components/LanguageSelector";
+import TranslatedText from "@/components/TranslatedText";
 
 export default function About() {
   const { data: settings, isLoading } = trpc.settings.get.useQuery();
@@ -24,6 +26,7 @@ export default function About() {
             <Link href="/contact" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
               Contato
             </Link>
+            <LanguageSelector />
           </div>
         </div>
       </nav>
@@ -37,17 +40,21 @@ export default function About() {
           ) : (
             <>
               <div className="text-center mb-16">
-                <h1 className="text-5xl md:text-6xl font-light tracking-wider mb-6">
-                  {settings?.about_title || "Sobre o Fotógrafo"}
-                </h1>
+                <TranslatedText 
+                  as="h1" 
+                  text={settings?.about_title || "Sobre o Fotógrafo"} 
+                  className="text-5xl md:text-6xl font-light tracking-wider mb-6" 
+                />
                 <div className="w-24 h-px bg-primary mx-auto" />
               </div>
 
               <div className="prose prose-invert prose-lg max-w-none">
                 {settings?.about_bio ? (
-                  <div className="text-gray-300 leading-relaxed whitespace-pre-wrap text-lg">
-                    {settings.about_bio}
-                  </div>
+                  <TranslatedText 
+                    as="div" 
+                    text={settings.about_bio} 
+                    className="text-gray-300 leading-relaxed whitespace-pre-wrap text-lg" 
+                  />
                 ) : (
                   <div className="text-center py-12">
                     <p className="text-gray-400">
