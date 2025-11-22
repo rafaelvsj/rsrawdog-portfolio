@@ -25,18 +25,18 @@ export default function Gallery() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/10">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/">
-            <a className="text-2xl font-light tracking-wider">{APP_TITLE}</a>
+          <Link href="/" className="text-2xl font-light tracking-wider">
+            {APP_TITLE}
           </Link>
           <div className="flex items-center gap-8">
-            <Link href="/gallery">
-              <a className="text-sm uppercase tracking-wider text-primary">Galeria</a>
+            <Link href="/gallery" className="text-sm uppercase tracking-wider text-primary">
+              Galeria
             </Link>
-            <Link href="/about">
-              <a className="text-sm uppercase tracking-wider hover:text-primary transition-colors">Sobre</a>
+            <Link href="/about" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
+              Sobre
             </Link>
-            <Link href="/contact">
-              <a className="text-sm uppercase tracking-wider hover:text-primary transition-colors">Contato</a>
+            <Link href="/contact" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
+              Contato
             </Link>
           </div>
         </div>

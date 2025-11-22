@@ -45,5 +45,8 @@
 
 ## Integração e Deploy
 - [x] Preparar para integração futura com redes sociais
-- [ ] Criar checkpoint final
+- [x] Criar checkpoint final
 - [x] Documentação de uso do painel administrativo
+
+## Correções de Bugs
+- [x] Corrigir erro de <a> aninhado na página inicial (PublicHome)

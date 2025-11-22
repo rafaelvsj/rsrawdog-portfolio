@@ -18,18 +18,18 @@ export default function PublicHome() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/10">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/">
-            <a className="text-2xl font-light tracking-wider">{APP_TITLE}</a>
+          <Link href="/" className="text-2xl font-light tracking-wider">
+            {APP_TITLE}
           </Link>
           <div className="flex items-center gap-8">
-            <Link href="/gallery">
-              <a className="text-sm uppercase tracking-wider hover:text-primary transition-colors">Galeria</a>
+            <Link href="/gallery" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
+              Galeria
             </Link>
-            <Link href="/about">
-              <a className="text-sm uppercase tracking-wider hover:text-primary transition-colors">Sobre</a>
+            <Link href="/about" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
+              Sobre
             </Link>
-            <Link href="/contact">
-              <a className="text-sm uppercase tracking-wider hover:text-primary transition-colors">Contato</a>
+            <Link href="/contact" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
+              Contato
             </Link>
           </div>
         </div>
@@ -130,8 +130,7 @@ export default function PublicHome() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {collections.map((collection) => (
-                <Link key={collection.id} href={`/gallery?collection=${collection.slug}`}>
-                  <a className="group block">
+                <Link key={collection.id} href={`/gallery?collection=${collection.slug}`} className="group block">
                     <div className="relative aspect-[4/3] overflow-hidden bg-gray-900 mb-4">
                       {collection.coverImageUrl && (
                         <img
@@ -148,7 +147,6 @@ export default function PublicHome() {
                     {collection.description && (
                       <p className="text-gray-400 text-sm">{collection.description}</p>
                     )}
-                  </a>
                 </Link>
               ))}
             </div>
