@@ -7,9 +7,11 @@ import LanguageSelector from "@/components/LanguageSelector";
 import TranslatedText from "@/components/TranslatedText";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Settings } from "lucide-react";
+import { useTranslations } from "@/i18n/translations";
 
 export default function PublicHome() {
   const { user } = useAuth();
+  const t = useTranslations();
   const { data: featuredImages, isLoading: loadingFeatured } = trpc.images.featured.useQuery();
   const { data: collections, isLoading: loadingCollections } = trpc.collections.list.useQuery();
   const { data: settings } = trpc.settings.get.useQuery();
@@ -28,19 +30,19 @@ export default function PublicHome() {
           </Link>
           <div className="flex items-center gap-6">
             <Link href="/gallery" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
-              Galeria
+              {t.navGallery}
             </Link>
             <Link href="/about" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
-              Sobre
+              {t.navAbout}
             </Link>
             <Link href="/contact" className="text-sm uppercase tracking-wider hover:text-primary transition-colors">
-              Contato
+              {t.navContact}
             </Link>
             <LanguageSelector />
             {user?.role === 'admin' && (
               <Link href="/admin" className="flex items-center gap-2 text-sm uppercase tracking-wider hover:text-primary transition-colors border border-primary/30 px-3 py-1 rounded">
                 <Settings className="w-4 h-4" />
-                <span className="hidden sm:inline">Admin</span>
+                <span className="hidden sm:inline">{t.navAdmin}</span>
               </Link>
             )}
           </div>
@@ -60,11 +62,14 @@ export default function PublicHome() {
           </div>
         )}
         <div className="relative z-10 text-center px-6">
-          <h1 className="text-6xl md:text-8xl font-light tracking-wider mb-6">
-            {APP_TITLE}
+          <h1 className="text-6xl md:text-8xl font-light tracking-wider mb-2">
+            {t.heroName}
           </h1>
-          <p className="text-xl md:text-2xl font-light tracking-wide text-gray-300 mb-12">
-            {settings?.about_title || "Fotografia de Paisagens"}
+          <h2 className="text-4xl md:text-5xl font-light tracking-wide text-primary/90 mb-6">
+            {t.heroTitle}
+          </h2>
+          <p className="text-xl md:text-2xl font-light tracking-wide text-gray-300 mb-12 italic">
+            {t.heroSubtitle}
           </p>
           <Button
             variant="outline"
@@ -72,7 +77,7 @@ export default function PublicHome() {
             onClick={scrollToGallery}
             className="border-white/30 bg-transparent hover:bg-white hover:text-black text-white transition-all"
           >
-            Explorar Portfólio
+            {t.heroButton}
             <ChevronDown className="ml-2 w-5 h-5" />
           </Button>
         </div>
@@ -89,9 +94,9 @@ export default function PublicHome() {
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-light tracking-wider mb-4">
-              Fotografias em Destaque
+              {t.featuredTitle}
             </h2>
-            <p className="text-gray-400 text-lg">Seleção das melhores imagens do portfólio</p>
+            <p className="text-gray-400 text-lg">{t.featuredSubtitle}</p>
           </div>
 
           {loadingFeatured ? (
@@ -133,7 +138,7 @@ export default function PublicHome() {
             </div>
           ) : (
             <div className="text-center py-20">
-              <p className="text-gray-400">Nenhuma imagem em destaque no momento.</p>
+              <p className="text-gray-400">{t.featuredEmpty}</p>
             </div>
           )}
         </div>
@@ -144,8 +149,8 @@ export default function PublicHome() {
         <section className="py-24 px-6 bg-gray-950">
           <div className="container mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-light tracking-wider mb-4">Coleções</h2>
-              <p className="text-gray-400 text-lg">Explore as diferentes séries fotográficas</p>
+              <h2 className="text-4xl md:text-5xl font-light tracking-wider mb-4">{t.collectionsTitle}</h2>
+              <p className="text-gray-400 text-lg">{t.collectionsSubtitle}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -186,7 +191,7 @@ export default function PublicHome() {
       <footer className="py-12 px-6 border-t border-white/10">
         <div className="container mx-auto text-center">
           <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} {APP_TITLE}. Todos os direitos reservados.
+            © {new Date().getFullYear()} {t.heroName}. {t.footerRights}
           </p>
         </div>
       </footer>

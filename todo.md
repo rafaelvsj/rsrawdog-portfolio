@@ -89,3 +89,9 @@
 
 ## Limpeza
 - [x] Remover dados mockup/teste do dashboard e páginas públicas (não há dados mockup, apenas placeholders em formulários)
+
+## Hero Section e Textos Fixos
+- [x] Criar sistema de traduções para textos estáticos da interface
+- [x] Atualizar hero section: "Rafael Sanches" (linha 1) + "Portfólio Fotográfico" (linha 2, traduzível)
+- [x] Adicionar subtítulo traduzível: "A vida sob a minha ótica"
+- [x] Testar traduções em PT/ES/EN (funcionando perfeitamente)
