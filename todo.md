@@ -131,3 +131,9 @@
 
 ## Navegação Dashboard
 - [x] Adicionar botão "Ver Site" no DashboardLayout para voltar à página principal
+
+## Documentação e GitHub
+- [x] Criar README.md com sumário completo do projeto
+- [ ] Criar checkpoint final
+- [ ] Criar repositório no GitHub
+- [ ] Fazer push do código para o GitHub
