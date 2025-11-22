@@ -128,3 +128,6 @@
 - [ ] Implementar reordenação de imagens com drag-and-drop
 - [ ] Adicionar feedback visual durante arraste
 - [ ] Salvar ordem automaticamente após soltar
+
+## Navegação Dashboard
+- [x] Adicionar botão "Ver Site" no DashboardLayout para voltar à página principal
